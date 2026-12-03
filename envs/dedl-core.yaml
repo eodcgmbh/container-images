@@ -26,12 +26,13 @@ dependencies:
   - python-eccodes
   - rasterio
   - ipywidgets
+  - graphviz
   - python-graphviz
   - pip:
       - pystac_client
       - rich
       - odc-stac
-      - eodag==4.9.1
+      - eodag==4.12.0
       - eodag-cube==0.9.0
       - dedl-stack-client==2025.5.1
       - destinelab==1.14

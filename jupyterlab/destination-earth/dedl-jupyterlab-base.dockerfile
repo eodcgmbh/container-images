@@ -54,7 +54,8 @@ COPY --chown=${NB_UID}:${NB_GID} \
 RUN mamba clean -a && \
     mamba env create -p "${CONDA_DIR}/envs/${env_name}" -f ./core-conda.yaml && \
     mamba clean --all -f -y && \
-    "${CONDA_DIR}/envs/${env_name}/bin/python" -m ipykernel install --name="${env_name}" --display-name="${display_name}" && \
+    "${CONDA_DIR}/envs/${env_name}/bin/python" -m ipykernel install --name="${env_name}" --display-name="${display_name}" \
+        --env PATH "${CONDA_DIR}/envs/${env_name}/bin:${PATH}" && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}" && \
     rm ./core-conda.yaml
