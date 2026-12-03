@@ -56,6 +56,7 @@ RUN mamba clean -a && \
     mamba clean --all -f -y && \
     "${CONDA_DIR}/envs/${env_name}/bin/python" -m ipykernel install --name="${env_name}" --display-name="${display_name}" \
         --env PATH "${CONDA_DIR}/envs/${env_name}/bin:${PATH}" && \
+    "${CONDA_DIR}/envs/python_dedl/bin/pip" install --no-cache-dir --no-deps dedl-stack-client==2025.5.1 && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}" && \
     rm ./core-conda.yaml
