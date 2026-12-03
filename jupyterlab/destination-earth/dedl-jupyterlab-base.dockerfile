@@ -41,7 +41,7 @@ COPY --chown=${NB_UID}:${NB_GID} \
     "${CONDA_DIR}/share/jupyter/lab/settings/overrides.json"
 
 # add kernels to base image
-FROM base as build_kernel
+FROM base AS build_kernel
 ARG env_name="python_dedl"
 ARG display_name="Python DEDL"
 
